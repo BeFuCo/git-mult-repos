@@ -1,32 +1,68 @@
-# Developing with Feature-Branches, multiple remotes 
+# Developing with Feature-Branches, multiple remotes
 
 ## Setup GIT project on local computer
+
 1. Create project folder, e.g. `git-mult-repos`
+
 2. Switch to this project folder
-  - `$ git init`
-  - `$ git status` shows `...git-mult-repos (master)`
-  - Create on branch <span style="color:blue">master</span> the files 
-    - `README.md` 
-    - `LICENSE.md`
-  - 
+
+   - `$ git init`
+   - `$ git status` shows `...git-mult-repos (master)`
+   - Create on branch <span style="color:blue">master</span> the files
+     - `README.md`
+     - `LICENSE.md`
+  
 3. Files `README.md` und `LICENSE.md` in lokalem GIT-repository speichern
-  - `$ git status`
-    `On branch master`
-    `No commits yet`
-    ````
+
+   - `$ git status`
+   - `On branch master`
+   - `No commits yet`
+
+    ```text
     Untracked files
       (use "git add <file>..." to include in what will be committed)
         LICENSE.md
         README.md
-    ````
+    ```
+
     `nothing added to commit but untracked files present (use "git add" to track)`
 
-  - `$ git add .`
-      `````
+   - `$ git add .`
+
+    ```text
       $ git commit -m "init with README.md LICENSE.md"
       [master (root-commit) 57759ac] init with README.md LICENSE.md
       2 files changed, 80 insertions(+)
       create mode 100644 LICENSE.md
       create mode 100644 README.md
-      `````
+    ```
 
+4. Addendum Create Feature-Branch `work`
+
+   - `$ git checkout -b work`
+   - Create file `workflow.md`
+   - Write steps of workflow in file `workflow`
+
+5. Save changes in fie `workflow.md' in local GIT repository
+
+   - `$ git status`
+   - `On branch work`
+   - `Changes not staged for commit:`
+     - `(use "git add <file>..." to update what will be committed)`
+     - `(use "git restore <file>..." to discard changes in working directory)`
+       - `modified:   workflow.md`
+   - `$ git add .`
+   - `$ git status`
+   - `On branch work`
+   - `Changes to be committed:`
+     - `(use "git restore --staged <file>..." to unstage)`
+       - `modified:   workflow.md`
+   
+
+
+6. Update `master` branch with changes in file `workflow`
+from Feature-Branch `work`
+
+   - Ensure that no changes have been made to files in the master branch
+   - `$ git checkout master`
+   - `$ git --ff-only` <-- Only fast-forward-merge allowed. This means that if there are local changes, the merge will be aborted
