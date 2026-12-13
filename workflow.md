@@ -57,10 +57,15 @@
    - `Changes to be committed:`
      - `(use "git restore --staged <file>..." to unstage)`
        - `modified:   workflow.md`
-   
+   - `git status`
+   - `On branch work`
+   - `nothing to commit, working tree clean`
 
+6. Add remote repository 1: gitrpi,in house GIT server on Rasperry PI
 
-6. Update `master` branch with changes in file `workflow`
+7. Add remote repository 2: GitHub.,for publische projects
+
+8. Update `master` branch with changes in file `workflow`
 from Feature-Branch `work`
 
    - Ensure that no changes have been made to files in the master branch
