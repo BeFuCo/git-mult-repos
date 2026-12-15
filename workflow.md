@@ -76,6 +76,14 @@
      - `origin  ssh://beka@gitrpi:/mnt/usbdrv/git-mult-repos.git (push)`
      - `upstream        git@github.com:BeFuCo/git-mult-repos.git (fetch)`
      - `upstream        git@github.com:BeFuCo/git-mult-repos.git (push)`
+   - Configure primary remote
+     - Though you can add multiple remotes, usually, each branch of your project can be configured to track a single remote branch. You can setup a branch to track a remote branch as follows:
+       - Change local branch - e.g. branch master - :
+       - `git checkout master`
+       - Configure local branch to track a remote branch.
+         - The name of the reomote branch is usually the same as your local branch
+       - `git branch -u origin/master`
+         - In this case: primary remote branch master on *gitrpi* is local branch master
 
 8. Update `master` branch with changes in file `workflow`
 from Feature-Branch `work`
