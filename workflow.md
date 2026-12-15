@@ -61,9 +61,9 @@
    - `On branch work`
    - `nothing to commit, working tree clean`
 
-6. Add remote repository 1: gitrpi,in house GIT server on Rasperry PI
+6. Add remote repository 1: gitrpi, the in house GIT server on Rasperry PI
 
-7. Add remote repository 2: GitHub.,for publische projects
+7. Add remote repository 2: GitHub, for publishing projects
 
 8. Update `master` branch with changes in file `workflow`
 from Feature-Branch `work`
