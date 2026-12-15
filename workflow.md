@@ -60,10 +60,22 @@
    - `git status`
    - `On branch work`
    - `nothing to commit, working tree clean`
-
 6. Add remote repository 1: gitrpi, the in house GIT server on Rasperry PI
-
+  
 7. Add remote repository 2: GitHub, for publishing projects
+
+   - Add remote GitHub SSH URL of project
+     - Go to your repository on GitHub via *github.com*
+     - Click on **Code** button and copy the SSH URL:
+     - `git@github.com:BeFuCo/git-mult-repos.git`
+     - Add remote 2 upstream:
+     - `git remote add upstream git@github.com:BeFuCo/git-mult-repos.git`
+   - List all remotes:
+     - `git remote -v`
+     - `origin  ssh://beka@gitrpi:/mnt/usbdrv/git-mult-repos.git (fetch)`
+     - `origin  ssh://beka@gitrpi:/mnt/usbdrv/git-mult-repos.git (push)`
+     - `upstream        git@github.com:BeFuCo/git-mult-repos.git (fetch)`
+     - `upstream        git@github.com:BeFuCo/git-mult-repos.git (push)`
 
 8. Update `master` branch with changes in file `workflow`
 from Feature-Branch `work`
