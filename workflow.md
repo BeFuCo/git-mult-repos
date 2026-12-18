@@ -2,8 +2,8 @@
 
 ## Using Git Bash on a Windows computer
 
-1. Create SSH-Keys for Authentication
-  \
+### Create SSH-Keys for Authentication
+
 SSH keys are asymmetric cryptographic key pairs used to authenticate users or servers via SSH without transmitting passwords over the network. Each pair consists of a private key, which remains on the client device, and a public key, which is added to the server's `authorized_keys` file for the respective user account.  \
 When establishing a connection, the server uses a challenge-response procedure to verify that the client possesses the private key associated with the authorized public key; the private key is never transmitted during this process.
 
