@@ -1,5 +1,7 @@
 # Developing with Feature-Branches, multiple remotes
 
+## Using Git Bash on a Windows computer
+
 ## Setup GIT project on local computer
 
 1. Create project folder, e.g. `git-mult-repos`
