@@ -16,9 +16,38 @@ When establishing a connection, the server uses a challenge-response procedure t
   `$ssh-keygen -t ed25519 -C "bernd.furnier@fu-net.de"`  \
   `Generating public/private ed25519 key pair.`  \
   `Enter file in which to save the key (...): C:/Users/bernd/.ssh/github-key`  \
-  `Enter passphrase for ... (empty for no passphrase):`  \
-  
+  `Enter passphrase for ... (empty for no passphrase):`
 
+### Configuring .bashrc for starting ssh-agent
+
+add in `~/.bashrc`:
+
+```bash
+# Start the SSH agent once and reuse it
+SSH_ENV="$HOME/.ssh/agent-environment"
+
+start_agent() {
+    ssh-agent -s > "$SSH_ENV"
+    chmod 600 "$SSH_ENV"
+    . "$SSH_ENV" >/dev/null
+}
+
+if [ -f "$SSH_ENV" ]; then
+    . "$SSH_ENV" >/dev/null
+
+    if ! kill -0 "$SSH_AGENT_PID" 2>/dev/null; then
+        start_agent
+    fi
+else
+    start_agent
+fi
+```
+
+excute after closing `bashrc`:
+
+```bash
+$source ~/.bashrc
+```
 
 ## Setup GIT project on local computer
 
