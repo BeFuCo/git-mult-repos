@@ -5,11 +5,19 @@
 ### Create SSH-Keys for Authentication
 
 SSH keys are asymmetric cryptographic key pairs used to authenticate users or servers via SSH without transmitting passwords over the network. Each pair consists of a private key, which remains on the client device, and a public key, which is added to the server's `authorized_keys` file for the respective user account.  \
-When establishing a connection, the server uses a challenge-response procedure to verify that the client possesses the private key associated with the authorized public key; the private key is never transmitted during this process.
+When establishing a connection, the server uses a challenge-response procedure to verify that the client possesses the private key associated with the authorized public key; the private key is never transmitted during this process.  \
+*Ed25519* algorithm should be used for GitHub Authentication  \
+*RSA-4096* algorithm can be used as 'fallback' for 'all' systems
 
-- *Ed25519* algorithm should be used for GitHub Authentication
+* check for already existing SSH-Keys
+* `$ls ~/.ssh`
 
-- *RSA-4096* algorithm can be used as 'fallback' for 'all' systems
+  If no ssh-key pairs available:  \
+  `$ssh-keygen -t ed25519 -C "bernd.furnier@fu-net.de"`  \
+  `Generating public/private ed25519 key pair.`  \
+  `Enter file in which to save the key (...): C:/Users/bernd/.ssh/github-key`  \
+  `Enter passphrase for ... (empty for no passphrase):`  \
+  
 
 
 ## Setup GIT project on local computer
